@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Heroes - Complete ESG Education Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen with Name Input -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="welcome-header">
+                <h1>🌍 Climate Heroes 🦸‍♀️</h1>
+                <p>Join the ultimate adventure to save our planet! Master climate science and become a true ESG expert.</p>
+                <div class="game-stats">
+                    <div class="stat">📚 9 Complete Modules</div>
+                    <div class="stat">🏆 15+ Achievements</div>
+                    <div class="stat">⭐ 2000+ Points Available</div>
+                    <div class="stat">🏅 Downloadable Certificates</div>
+                </div>
+            </div>
+
+            <!-- Name Input Section -->
+            <div class="name-input-section" id="name-input-section">
+                <div class="name-card">
+                    <h2>What's your name, future Climate Hero?</h2>
+                    <p class="name-prompt">Enter your name to start your climate adventure!</p>
+                    <div class="name-input-container">
+                        <input type="text" id="hero-name-input" class="form-control hero-name-input" placeholder="Enter your name here..." maxlength="25">
+                        <button class="btn btn--primary continue-to-characters" id="continue-to-characters" disabled>Let's Go! 🚀</button>
+                    </div>
+                    <div class="name-tips">
+                        <p>💡 Your name will appear on all your certificates!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Character Selection (Initially Hidden) -->
+            <div class="character-selection" id="character-selection" style="display: none;">
+                <h2>Choose Your Climate Hero Guide</h2>
+                <p class="character-prompt">Pick your guide for this amazing journey!</p>
+                <div class="characters-grid">
+                    <div class="character-card" data-character="eco-emma">
+                        <div class="character-avatar">👧🌱</div>
+                        <h3>Eco Emma</h3>
+                        <p>Loves renewable energy and electric vehicles</p>
+                        <div class="specialty">Clean Energy Expert</div>
+                    </div>
+                    <div class="character-card" data-character="solar-sam">
+                        <div class="character-avatar">👦☀️</div>
+                        <h3>Solar Sam</h3>
+                        <p>Expert in solar power and clean energy</p>
+                        <div class="specialty">Solar Power Specialist</div>
+                    </div>
+                    <div class="character-card" data-character="nature-nina">
+                        <div class="character-avatar">👩🌳</div>
+                        <h3>Nature Nina</h3>
+                        <p>Protects forests and plants trees everywhere</p>
+                        <div class="specialty">Biodiversity Expert</div>
+                    </div>
+                    <div class="character-card" data-character="recycle-rex">
+                        <div class="character-avatar">👨♻️</div>
+                        <h3>Recycle Rex</h3>
+                        <p>Master of waste reduction and recycling</p>
+                        <div class="specialty">Circular Economy Expert</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-screen" class="screen">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><span id="dashboard-player-name"></span>'s Climate Journey</h1>
+                <div class="character-info">
+                    <div class="selected-character">
+                        <span id="character-avatar-display"></span>
+                        <span id="character-name-display"></span>
+                    </div>
+                </div>
+                <div class="progress-summary">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Points</span>
+                        <span class="stat-value" id="total-points-display">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Modules Completed</span>
+                        <span class="stat-value" id="modules-completed-display">0/4</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Achievements</span>
+                        <span class="stat-value" id="achievements-display">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Certificates Earned</span>
+                        <span class="stat-value" id="certificates-display">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div class="certificates-section">
+                <h2>Your Certificates 🏆</h2>
+                <div id="certificates-container" class="certificates-grid">
+                    <div class="no-certificates">
+                        <p>Complete modules to earn your first certificate!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules Grid -->
+            <div class="modules-section">
+                <h2>Learning Modules</h2>
+                <div class="modules-grid">
+                    <!-- Beginner Modules -->
+                    <div class="difficulty-section">
+                        <h3>🌱 Beginner Level</h3>
+                        <div class="modules-row">
+                            <div class="module-card" data-module="climate-basics">
+                                <div class="module-icon">🌡️</div>
+                                <h4>Climate Basics Explorer</h4>
+                                <p>Learn the fundamentals of climate change</p>
+                                <div class="module-meta">
+                                    <span class="difficulty beginner">Beginner</span>
+                                    <span class="points">100 pts</span>
+                                </div>
+                                <div class="module-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" data-progress="0"></div>
+                                    </div>
+                                    <span class="progress-text">0% Complete</span>
+                                </div>
+                                <button class="btn btn-primary module-btn">Start Learning</button>
+                            </div>
+
+                            <div class="module-card locked" data-module="carbon-footprint">
+                                <div class="module-icon">👣</div>
+                                <h4>Carbon Footprint Detective</h4>
+                                <p>Discover your carbon footprint with drag & drop!</p>
+                                <div class="module-meta">
+                                    <span class="difficulty beginner">Beginner</span>
+                                    <span class="points">120 pts</span>
+                                </div>
+                                <div class="unlock-requirement">Complete Climate Basics first</div>
+                                <button class="btn btn-secondary module-btn" disabled>🔒 Locked</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Modules -->
+                    <div class="difficulty-section">
+                        <h3>📈 Intermediate Level</h3>
+                        <div class="modules-row">
+                            <div class="module-card locked" data-module="scope-squad">
+                                <div class="module-icon">🎯</div>
+                                <h4>Scope Squad Challenge</h4>
+                                <p>Master Scope 1, 2, 3 emissions with drag & drop</p>
+                                <div class="module-meta">
+                                    <span class="difficulty intermediate">Intermediate</span>
+                                    <span class="points">150 pts</span>
+                                </div>
+                                <div class="unlock-requirement">Complete Carbon Footprint first</div>
+                                <button class="btn btn-secondary module-btn" disabled>🔒 Locked</button>
+                            </div>
+
+                            <div class="module-card locked" data-module="eco-actions">
+                                <div class="module-icon">🌱</div>
+                                <h4>Eco-Action Heroes</h4>
+                                <p>Take real actions to fight climate change</p>
+                                <div class="module-meta">
+                                    <span class="difficulty intermediate">Intermediate</span>
+                                    <span class="points">180 pts</span>
+                                </div>
+                                <div class="unlock-requirement">Complete Scope Squad first</div>
+                                <button class="btn btn-secondary module-btn" disabled>🔒 Locked</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Showcase -->
+            <div class="achievements-section">
+                <h2>Your Achievements 🏅</h2>
+                <div class="achievements-grid" id="achievements-container">
+                    <div class="no-achievements">
+                        <p>Complete your first module to earn achievements!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="screen">
+        <div class="container">
+            <div class="quiz-header">
+                <button class="btn btn-secondary back-btn" id="quiz-back-btn">← Back to Dashboard</button>
+                <div class="quiz-info">
+                    <h1 id="quiz-module-title"></h1>
+                    <div class="quiz-progress">
+                        <span id="quiz-progress-text">Question 1 of 3</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="quiz-progress-bar"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="character-encouragement">
+                    <span id="quiz-character-avatar"></span>
+                    <div class="character-speech">
+                        <span id="character-encouragement-text">You're doing great!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div class="question-container">
+                    <h2 id="quiz-question"></h2>
+                    <div class="options-container" id="quiz-options"></div>
+                    <div class="explanation-container" id="quiz-explanation" style="display: none;"></div>
+                </div>
+
+                <div class="quiz-navigation">
+                    <button class="btn btn-secondary" id="quiz-prev-btn" style="display: none;">← Previous</button>
+                    <button class="btn btn-primary" id="quiz-next-btn">Next →</button>
+                    <button class="btn btn-success" id="quiz-submit-btn" style="display: none;">Submit Quiz 🏆</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag and Drop Activity Screen -->
+    <div id="dragdrop-screen" class="screen">
+        <div class="container">
+            <div class="dragdrop-header">
+                <button class="btn btn-secondary back-btn" id="dragdrop-back-btn">← Back to Dashboard</button>
+                <div class="dragdrop-info">
+                    <h1 id="dragdrop-title">Carbon Footprint Detective</h1>
+                    <p id="dragdrop-description">Drag each activity to its correct emission level!</p>
+                    <div class="dragdrop-progress">
+                        <span id="dragdrop-progress-text">0 of 6 completed</span>
+                        <div class="points-earned">
+                            Points: <span id="dragdrop-points">0</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="character-helper">
+                    <span id="dragdrop-character-avatar"></span>
+                    <div class="character-speech">
+                        <span id="dragdrop-character-text">Drag the activities to their correct emission levels!</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dragdrop-content">
+                <div class="dragdrop-instructions">
+                    <h3>📝 Instructions</h3>
+                    <p>Drag each activity from the left side to the correct emission level on the right. Think about how much CO2 each activity creates!</p>
+                </div>
+
+                <!-- Draggable Items Section -->
+                <div class="draggable-section">
+                    <h3>📅 Activities to Sort</h3>
+                    <div class="draggable-items" id="draggable-items">
+                        <!-- Draggable items will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Drop Zones Section -->
+                <div class="dropzones-section">
+                    <h3>🎯 Emission Levels</h3>
+                    <div class="drop-zones" id="drop-zones">
+                        <!-- Drop zones will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="dragdrop-results" id="dragdrop-results" style="display: none;">
+                    <div class="results-celebration">
+                        <h2>🎉 Amazing Work, <span id="results-player-name"></span>! 🎉</h2>
+                        <p>You've successfully learned about carbon footprints!</p>
+                        <div class="final-score">
+                            <span class="score-label">Total Points Earned:</span>
+                            <span class="score-value" id="final-score">0</span>
+                        </div>
+                    </div>
+
+                    <div class="completion-actions">
+                        <button class="btn btn-success btn-large" id="complete-dragdrop-btn">🏆 Complete Module & Get Certificate</button>
+                        <button class="btn btn-secondary" id="retry-dragdrop-btn">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Display Screen -->
+    <div id="certificate-screen" class="screen">
+        <div class="container">
+            <div class="certificate-header">
+                <button class="btn btn-secondary back-btn" id="certificate-back-btn">← Back to Dashboard</button>
+                <h1>🎉 Congratulations! 🎉</h1>
+            </div>
+
+            <div class="certificate-content">
+                <div class="certificate-display" id="certificate-display">
+                    <!-- Certificate will be generated here -->
+                </div>
+
+                <div class="certificate-actions">
+                    <button class="btn btn-success" id="download-certificate-btn">📥 Download Certificate</button>
+                    <button class="btn btn-primary" id="continue-learning-btn">Continue Learning 🚀</button>
+                </div>
+
+                <div class="sharing-message">
+                    <p>🌟 Share your achievement with family and friends! 🌟</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="container">
+            <div class="results-header">
+                <h1 id="results-title"></h1>
+                <div class="character-celebration">
+                    <span id="results-character-avatar"></span>
+                    <div class="character-speech celebration">
+                        <span id="results-character-message"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <div class="results-summary">
+                    <div class="score-display">
+                        <h2>Your Score</h2>
+                        <div class="score-details">
+                            <div class="score-item">
+                                <span class="label">Correct Answers:</span>
+                                <span class="value" id="correct-answers">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Total Questions:</span>
+                                <span class="value" id="total-questions">0</span>
+                            </div>
+                            <div class="score-item">
+                                <span class="label">Points Earned:</span>
+                                <span class="value" id="points-earned">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="completion-status" id="completion-status">
+                        <!-- Will show completion or retry message -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" id="continue-btn">Back to Dashboard</button>
+                    <button class="btn btn-secondary" id="retry-btn" style="display: none;">Try Again</button>
+                    <button class="btn btn-success" id="get-certificate-btn" style="display: none;">Get Certificate 🏆</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag Feedback Popup -->
+    <div id="drag-feedback" class="drag-feedback" style="display: none;">
+        <div class="feedback-content">
+            <div class="feedback-icon"></div>
+            <div class="feedback-text"></div>
+            <div class="feedback-points"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
